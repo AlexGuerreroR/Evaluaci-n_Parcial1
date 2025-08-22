@@ -1,0 +1,21 @@
+﻿@model GestionRestaurante.Models.Pedido
+@{
+    ViewData["Title"] = "Eliminar Pedido";
+}
+<h1>Eliminar Pedido</h1>
+<h5 class="text-danger">¿Seguro deseas eliminar el pedido #@Model.PedidoId?</h5>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <p><strong>Cliente:</strong> @Model.Cliente?.Email</p>
+        <p><strong>Fecha (UTC):</strong> @Model.Fecha.ToString("yyyy-MM-dd HH:mm")</p>
+        <p><strong>Total:</strong> @Model.Total.ToString("C")</p>
+    </div>
+</div>
+
+<form asp-action="Delete" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="PedidoId" />
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+</form>

@@ -1,0 +1,36 @@
+﻿@model IEnumerable<GestionRestaurante.Models.Pedido>
+@{
+    ViewData["Title"] = "Pedidos";
+}
+<h1>Pedidos</h1>
+<p><a class="btn btn-primary" asp-action="Create">Nuevo Pedido</a></p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Cliente</th>
+            <th>Fecha (UTC)</th>
+            <th>Estado</th>
+            <th>Total</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.PedidoId</td>
+                <td>@p.Cliente?.Email</td>
+                <td>@p.Fecha.ToString("yyyy-MM-dd HH:mm")</td>
+                <td>@p.Estado</td>
+                <td>@p.Total.ToString("C")</td>
+                <td class="text-nowrap">
+                    <a asp-action="Details" asp-route-id="@p.PedidoId" class="btn btn-sm btn-outline-info">Detalles</a>
+                    <a asp-action="Edit" asp-route-id="@p.PedidoId" class="btn btn-sm btn-outline-warning">Editar</a>
+                    <a asp-action="Delete" asp-route-id="@p.PedidoId" class="btn btn-sm btn-outline-danger">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

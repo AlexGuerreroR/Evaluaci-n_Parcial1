@@ -1,0 +1,485 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+
+:root {
+    color-scheme: light dark;
+    /* Superficie */
+    --bg: #f6f7fb;
+    --surface: #ffffff;
+    --surface-2: #f9fafb;
+    --border: #e6e8ee;
+    /* Texto */
+    --fg: #0f172a; /* slate-900 */
+    --muted: #667085; /* gray-500/600 */
+    /* Marca */
+    --brand: #5b64ff; /* indigo-ish */
+    --brand-600: #514aff;
+    --brand-700: #3f39f2;
+    --brand-glow: 0 10px 30px rgba(91,100,255,.28);
+    /* Estados */
+    --ok: #16a34a;
+    --warn: #f59e0b;
+    --err: #ef4444;
+    /* Radios + sombras */
+    --r-lg: 16px;
+    --r-md: 12px;
+    --r-sm: 10px;
+    --shadow-1: 0 8px 18px rgba(2,6,23,.06);
+    --shadow-2: 0 22px 48px rgba(2,6,23,.12);
+    --ring: 0 0 0 4px rgba(91,100,255,.18);
+    /* Tipografía */
+    --font: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    --h1: clamp(1.8rem, 1.1rem + 2.2vw, 2.6rem);
+    --h2: clamp(1.4rem, 1.0rem + 1.2vw, 2.0rem);
+    --h3: clamp(1.2rem, 0.95rem + .8vw, 1.5rem);
+    /* Gradientes */
+    --grad: linear-gradient(135deg, var(--brand-600), var(--brand-700));
+    --soft-grad: linear-gradient(180deg, rgba(91,100,255,.08), transparent 60%);
+}
+
+/* Dark mode automático */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #0b1020;
+        --surface: #0f172a;
+        --surface-2: #0c1427;
+        --border: #1e2b4a;
+        --fg: #e5e7eb;
+        --muted: #9aa5b1;
+        --brand: #8ea0ff;
+        --brand-600: #9aa7ff;
+        --brand-700: #7f8dff;
+        --brand-glow: 0 10px 34px rgba(158,169,255,.32);
+        --shadow-1: 0 10px 24px rgba(0,0,0,.35);
+        --shadow-2: 0 32px 60px rgba(0,0,0,.55);
+        --ring: 0 0 0 4px rgba(158,169,255,.2);
+    }
+}
+
+
+
+/* ========== BASE TIPOGRAFÍA Y FONDO ========== */
+body {
+    font-family: var(--font);
+    color: var(--fg);
+    background: radial-gradient(1000px 500px at 100% -10%, rgba(91,100,255,.08), transparent 60%), radial-gradient(800px 400px at 0% -5%, rgba(91,100,255,.06), transparent 65%), var(--bg);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+h1 {
+    font-size: var(--h1);
+    font-weight: 800;
+    letter-spacing: -0.015em;
+}
+
+h2 {
+    font-size: var(--h2);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+h3 {
+    font-size: var(--h3);
+    font-weight: 650;
+}
+
+.container {
+    max-width: 1180px;
+}
+
+/* ========== NAVBAR GLASS ========== */
+.navbar {
+    background: color-mix(in oklab, var(--surface), transparent 10%) !important;
+    border: 1px solid color-mix(in oklab, var(--border), transparent 40%) !important;
+    border-radius: var(--r-lg);
+    margin-top: .75rem;
+    box-shadow: var(--shadow-1);
+    backdrop-filter: saturate(140%) blur(10px);
+    -webkit-backdrop-filter: saturate(140%) blur(10px);
+}
+
+    .navbar .navbar-brand {
+        font-weight: 800;
+        letter-spacing: .2px;
+        background: var(--grad);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent !important;
+    }
+
+    .navbar .nav-link {
+        position: relative;
+        font-weight: 600;
+        color: color-mix(in oklab, var(--fg), transparent 10%) !important;
+        opacity: .92;
+        padding-inline: .85rem;
+        transition: color .15s ease;
+    }
+
+        .navbar .nav-link:hover {
+            color: var(--fg) !important;
+        }
+
+        .navbar .nav-link::after {
+            content: "";
+            position: absolute;
+            left: .7rem;
+            right: .7rem;
+            bottom: .35rem;
+            height: 2px;
+            background: var(--grad);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .18s ease;
+            border-radius: 2px;
+        }
+
+        .navbar .nav-link:hover::after,
+        .navbar .nav-link.active::after {
+            transform: scaleX(1);
+        }
+
+/* ========== CARDS con borde gradiente ========== */
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-1);
+    position: relative;
+    overflow: hidden;
+}
+
+    .card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        padding: 1px;
+        border-radius: inherit;
+        background: linear-gradient(180deg, rgba(91,100,255,.35), transparent 60%);
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+    }
+
+    .card:hover {
+        box-shadow: var(--shadow-2);
+        transform: translateY(-1px);
+        transition: .2s ease;
+    }
+
+/* ========== BOTONES  ========== */
+.btn {
+    border-radius: calc(var(--r-md) - 4px);
+    font-weight: 700;
+    letter-spacing: .15px;
+    transition: transform .12s ease, box-shadow .12s ease, filter .12s ease, background .2s ease;
+}
+
+    .btn:focus-visible {
+        box-shadow: var(--ring);
+        outline: none;
+    }
+
+    .btn:active {
+        transform: translateY(1px);
+    }
+
+.btn-primary {
+    background-image: var(--grad);
+    border: 0;
+    box-shadow: var(--brand-glow);
+}
+
+    .btn-primary:hover {
+        filter: saturate(1.05) brightness(1.02);
+    }
+
+.btn-outline-secondary {
+    border-color: color-mix(in oklab, var(--fg), var(--border) 70%);
+    color: var(--fg);
+}
+
+    .btn-outline-secondary:hover {
+        background: color-mix(in oklab, var(--surface), var(--fg) 6%);
+    }
+
+/* ========== FORMULARIOS  ========== */
+.form-label {
+    font-weight: 650;
+}
+
+.form-control, .form-select {
+    border-radius: var(--r-md);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--fg);
+    transition: border-color .15s ease, box-shadow .15s ease, background .2s ease;
+}
+
+    .form-control::placeholder {
+        color: color-mix(in oklab, var(--muted), white 12%);
+    }
+
+    .form-control:focus, .form-select:focus {
+        border-color: color-mix(in oklab, var(--brand), black 10%);
+        box-shadow: var(--ring);
+    }
+
+.input-group .form-control,
+.input-group .form-select {
+    border-radius: var(--r-md);
+}
+
+.form-check-input {
+    cursor: pointer;
+}
+
+    .form-check-input:focus {
+        box-shadow: var(--ring);
+    }
+
+.text-danger.field-validation-error {
+    font-weight: 600;
+}
+
+/* Floating labels  */
+.form-floating > label {
+    color: var(--muted);
+}
+
+.form-floating > .form-control:focus ~ label {
+    color: color-mix(in oklab, var(--brand), var(--fg) 30%);
+}
+
+/* ========== TABLAS  ========== */
+.table {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    overflow: hidden;
+}
+
+    .table thead th {
+        background: linear-gradient(180deg, color-mix(in oklab, var(--surface), black 2%), color-mix(in oklab, var(--surface), black 6%));
+        color: color-mix(in oklab, var(--fg), black 6%);
+        border-bottom: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        z-index: 1;
+    }
+
+    .table tbody tr {
+        transition: background-color .12s ease, transform .08s ease;
+    }
+
+        .table tbody tr:hover {
+            background: color-mix(in oklab, var(--surface), var(--brand) 6%);
+        }
+
+    .table td, .table th {
+        vertical-align: middle;
+    }
+
+    .table .text-nowrap .btn {
+        margin-right: .35rem;
+    }
+
+
+.table-compact td, .table-compact th {
+    padding-top: .5rem;
+    padding-bottom: .5rem;
+}
+
+
+.table-wrap {
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    overflow: auto;
+    background: var(--surface);
+    box-shadow: var(--shadow-1);
+}
+
+
+.badge-soft {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .35rem .6rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: .85rem;
+    border: 1px solid color-mix(in oklab, var(--brand), var(--border) 70%);
+    background: color-mix(in oklab, var(--brand) 12%, var(--surface));
+    color: color-mix(in oklab, var(--brand) 70%, var(--fg));
+}
+
+.estado-pendiente {
+    background: #fef3c7;
+    color: #92400e;
+    border-color: #f59e0b;
+}
+
+.estado-pagado {
+    background: #dcfce7;
+    color: #166534;
+    border-color: #22c55e;
+}
+
+.estado-anulado {
+    background: #fee2e2;
+    color: #991b1b;
+    border-color: #ef4444;
+}
+
+/* ========== FOOTER ========== */
+.footer {
+    background: linear-gradient(180deg, transparent, rgba(0,0,0,.03));
+    border-top-color: var(--border) !important;
+}
+
+/* ========== UTILIDADES ========== */
+.elevated {
+    box-shadow: var(--shadow-2) !important;
+}
+
+.soft-border {
+    border: 1px solid var(--border) !important;
+    border-radius: var(--r-md) !important;
+}
+
+.rounded-pro {
+    border-radius: var(--r-lg) !important;
+}
+
+.text-muted {
+    color: var(--muted) !important;
+}
+
+
+.skeleton {
+    position: relative;
+    overflow: hidden;
+    background: color-mix(in oklab, var(--surface), var(--fg) 7%);
+}
+
+    .skeleton::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--surface), white 24%), transparent);
+        animation: shine 1.4s infinite;
+    }
+
+@keyframes shine {
+    from {
+        transform: translateX(-100%);
+    }
+
+    to {
+        transform: translateX(100%);
+    }
+}
+
+/* ========== ACCESIBILIDAD ========== */
+:focus-visible {
+    outline: none;
+    box-shadow: var(--ring);
+    border-radius: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+:root {
+    --bs-body-bg: var(--bg);
+    --bs-body-color: var(--fg);
+    --bs-border-color: var(--border);
+    --bs-link-color: var(--brand);
+    --bs-link-hover-color: color-mix(in oklab, var(--brand), black 10%);
+    --bs-border-radius: var(--r-md);
+    --bs-border-radius-lg: var(--r-lg);
+    --bs-border-radius-sm: var(--r-sm);
+}
+
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(circle at 20% 0%, rgba(91,100,255,.08), transparent 35%), radial-gradient(circle at 80% 0%, rgba(99,102,241,.06), transparent 40%);
+    pointer-events: none;
+}
+
+
+
+/* Bloque de estilo local a esta vista (puedes moverlo a site.css/pro.css si prefieres) */
+.hero {
+    padding: 64px 24px;
+    border-radius: 16px;
+    background: radial-gradient(1200px 500px at 100% -10%, rgba(91,100,255,.08), transparent 60%), radial-gradient(800px 400px at 0% -5%, rgba(91,100,255,.06), transparent 65%), var(--surface, #ffffff);
+    border: 1px solid var(--border, #e6e8ee);
+    box-shadow: 0 8px 24px rgba(2,6,23,.08);
+}
+
+.hero__logo {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    border-radius: 20%;
+    background: #fff;
+    padding: 8px;
+    box-shadow: 0 10px 30px rgba(91,100,255,.18);
+    margin-bottom: 12px;
+}
+
+.hero__title {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.hero__subtitle {
+    margin-top: 6px;
+    color: var(--muted, #667085);
+}
+
+@media (min-width:768px) {
+    .hero {
+        padding: 90px 32px;
+    }
+
+    .hero__logo {
+        width: 140px;
+        height: 140px;
+    }
+}
+
+

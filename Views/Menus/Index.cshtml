@@ -1,0 +1,32 @@
+﻿@model IEnumerable<GestionRestaurante.Models.Menu>
+@{
+    ViewData["Title"] = "Menús";
+}
+<h1>Menús</h1>
+<p><a class="btn btn-primary" asp-action="Create">Nuevo Menú</a></p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Precio</th>
+            <th>Disponible</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var m in Model)
+        {
+            <tr>
+                <td>@m.Nombre</td>
+                <td>@m.Precio.ToString("C")</td>
+                <td>@(m.Disponible ? "Sí" : "No")</td>
+                <td class="text-nowrap">
+                    <a asp-action="Details" asp-route-id="@m.MenuId" class="btn btn-sm btn-outline-info">Detalles</a>
+                    <a asp-action="Edit" asp-route-id="@m.MenuId" class="btn btn-sm btn-outline-warning">Editar</a>
+                    <a asp-action="Delete" asp-route-id="@m.MenuId" class="btn btn-sm btn-outline-danger">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

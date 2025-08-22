@@ -1,0 +1,41 @@
+﻿@model GestionRestaurante.Models.Pedido
+@{
+    ViewData["Title"] = "Detalle Pedido";
+}
+<h2>Pedido #@Model.PedidoId</h2>
+<p><strong>Cliente:</strong> @Model.Cliente?.Email</p>
+<p><strong>Fecha (UTC):</strong> @Model.Fecha.ToString("yyyy-MM-dd HH:mm")</p>
+<p><strong>Estado:</strong> @Model.Estado</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Menú</th>
+            <th>Cant.</th>
+            <th>P.Unit</th>
+            <th>Subtotal</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var d in Model.Detalles)
+        {
+            <tr>
+                <td>@d.Menu?.Nombre</td>
+                <td>@d.Cantidad</td>
+                <td>@d.PrecioUnitario.ToString("C")</td>
+                <td>@d.Subtotal.ToString("C")</td>
+            </tr>
+        }
+    </tbody>
+    <tfoot>
+        <tr>
+            <th colspan="3" class="text-end">Total:</th>
+            <th>@Model.Total.ToString("C")</th>
+        </tr>
+    </tfoot>
+</table>
+
+<p>
+    <a asp-action="Edit" asp-route-id="@Model.PedidoId" class="btn btn-warning">Editar</a>
+    <a asp-action="Index" class="btn btn-outline-secondary">Volver</a>
+</p>

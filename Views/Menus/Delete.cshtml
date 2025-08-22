@@ -1,0 +1,20 @@
+﻿@model GestionRestaurante.Models.Menu
+@{
+    ViewData["Title"] = "Eliminar Menú";
+}
+<h1>Eliminar Menú</h1>
+<h5 class="text-danger">¿Seguro deseas eliminar este menú?</h5>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <p><strong>@Model.Nombre</strong> — @Model.Precio.ToString("C")</p>
+        <p>@Model.Descripcion</p>
+    </div>
+</div>
+
+<form asp-action="Delete" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="MenuId" />
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+</form>
